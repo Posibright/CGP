@@ -1,0 +1,197 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+  --primary-color: #2c3e50; /* Dark Blue/Charcoal */
+  --secondary-color: #3498db; /* Bright Blue */
+  --accent-color: #e74c3c; /* Red for alerts */
+  --background-color: #f4f7f6; /* Light Grey/Off-White */
+  --card-background: #ffffff;
+  --border-color: #bdc3c7;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--background-color);
+  color: var(--primary-color);
+  line-height: 1.6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.gpa-calculator {
+  width: 100%;
+  max-width: 900px;
+  background-color: var(--card-background);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+}
+
+.gpa-calculator h1 {
+  text-align: center;
+  color: var(--secondary-color);
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+
+/* --- Course Input Section --- */
+.course-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px; /* Space between rows */
+  margin-bottom: 20px;
+}
+
+.course-table thead th {
+  padding: 10px;
+  text-align: left;
+  background-color: var(--primary-color);
+  color: white;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+}
+
+.course-table tbody tr {
+  background-color: #ecf0f1; /* Light background for rows */
+  transition: all 0.2s ease;
+  border-radius: 8px; /* Rounded corners for rows */
+  overflow: hidden;
+}
+
+.course-table tbody tr:hover {
+  background-color: #dce0e1;
+}
+
+.course-table td {
+  padding: 15px 10px;
+}
+
+.course-table input[type="text"],
+.course-table input[type="number"] {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-family: 'Poppins', sans-serif;
+  transition: border-color 0.2s;
+}
+
+.course-table input[type="text"]:focus,
+.course-table input[type="number"]:focus {
+  border-color: var(--secondary-color);
+  outline: none;
+}
+
+.grade-point {
+  font-weight: 600;
+  color: var(--primary-color);
+  text-align: center;
+}
+
+/* --- Buttons --- */
+.action-buttons {
+  display: flex;
+  justify-content: flex-start;
+  gap: 15px;
+  margin-top: 20px;
+  margin-bottom: 25px;
+}
+
+.action-buttons button {
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.add-button {
+  background-color: var(--secondary-color);
+  color: white;
+}
+
+.add-button:hover {
+  background-color: #2980b9;
+  transform: translateY(-1px);
+}
+
+.remove-button {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+.remove-button:hover {
+  background-color: #c0392b;
+  transform: translateY(-1px);
+}
+
+.delete-icon {
+    background: none;
+    border: none;
+    color: var(--accent-color);
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.delete-icon:hover {
+    opacity: 1;
+}
+
+
+/* --- Results Section --- */
+.results {
+  background-color: var(--secondary-color);
+  color: white;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.results h2 {
+  margin-bottom: 10px;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.gpa-display {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .gpa-calculator {
+    padding: 15px;
+  }
+  .course-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .course-table thead, .course-table tbody, .course-table tr, .course-table th, .course-table td {
+    display: block;
+  }
+  .course-table tr {
+    margin-bottom: 15px;
+  }
+  .course-table th, .course-table td {
+    border: none;
+  }
+}
